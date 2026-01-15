@@ -1,8 +1,8 @@
-# Full Stack FastAPI Template
+# Meow全栈框架
 
-<a href="https://github.com/fastapi/meow-full-stack-frame/actions?query=workflow%3A%22Test+Docker+Compose%22" target="_blank"><img src="https://github.com/fastapi/meow-full-stack-frame/workflows/Test%20Docker%20Compose/badge.svg" alt="Test Docker Compose"></a>
-<a href="https://github.com/fastapi/meow-full-stack-frame/actions?query=workflow%3A%22Test+Backend%22" target="_blank"><img src="https://github.com/fastapi/meow-full-stack-frame/workflows/Test%20Backend/badge.svg" alt="Test Backend"></a>
-<a href="https://coverage-badge.samuelcolvin.workers.dev/redirect/fastapi/meow-full-stack-frame" target="_blank"><img src="https://coverage-badge.samuelcolvin.workers.dev/fastapi/meow-full-stack-frame.svg" alt="Coverage"></a>
+<a href="https://github.com/ohlcv/meow-full-stack-frame/actions?query=workflow%3A%22Test+Docker+Compose%22" target="_blank"><img src="https://github.com/ohlcv/meow-full-stack-frame/workflows/Test%20Docker%20Compose/badge.svg" alt="Test Docker Compose"></a>
+<a href="https://github.com/ohlcv/meow-full-stack-frame/actions?query=workflow%3A%22Test+Backend%22" target="_blank"><img src="https://github.com/ohlcv/meow-full-stack-frame/workflows/Test%20Backend/badge.svg" alt="Test Backend"></a>
+<a href="https://coverage-badge.samuelcolvin.workers.dev/redirect/ohlcv/meow-full-stack-frame" target="_blank"><img src="https://coverage-badge.samuelcolvin.workers.dev/ohlcv/meow-full-stack-frame.svg" alt="Coverage"></a>
 
 ## 技术栈和特性
 
@@ -28,23 +28,23 @@
 
 ### 仪表板登录
 
-[![API docs](img/login.png)](https://github.com/fastapi/meow-full-stack-frame)
+[![API docs](img/login.png)](https://github.com/ohlcv/meow-full-stack-frame)
 
 ### 仪表板 - 管理员
 
-[![API docs](img/dashboard.png)](https://github.com/fastapi/meow-full-stack-frame)
+[![API docs](img/dashboard.png)](https://github.com/ohlcv/meow-full-stack-frame)
 
 ### 仪表板 - 项目
 
-[![API docs](img/dashboard-items.png)](https://github.com/fastapi/meow-full-stack-frame)
+[![API docs](img/dashboard-items.png)](https://github.com/ohlcv/meow-full-stack-frame)
 
 ### 仪表板 - 暗色模式
 
-[![API docs](img/dashboard-dark.png)](https://github.com/fastapi/meow-full-stack-frame)
+[![API docs](img/dashboard-dark.png)](https://github.com/ohlcv/meow-full-stack-frame)
 
 ### 交互式 API 文档
 
-[![API docs](img/docs.png)](https://github.com/fastapi/meow-full-stack-frame)
+[![API docs](img/docs.png)](https://github.com/ohlcv/meow-full-stack-frame)
 
 ## 如何使用
 
@@ -62,7 +62,7 @@
 - 手动克隆此仓库，使用你想要使用的项目名称，例如 `my-full-stack`：
 
 ```bash
-git clone git@github.com:fastapi/meow-full-stack-frame.git my-full-stack
+git clone git@github.com:ohlcv/meow-full-stack-frame.git my-full-stack
 ```
 
 - 进入新目录：
@@ -80,7 +80,7 @@ git remote set-url origin git@github.com:octocat/my-full-stack.git
 - 将此仓库添加为另一个 "remote"，以便以后可以获取更新：
 
 ```bash
-git remote add upstream git@github.com:fastapi/meow-full-stack-frame.git
+git remote add upstream git@github.com:ohlcv/meow-full-stack-frame.git
 ```
 
 - 将代码推送到你的新仓库：
@@ -100,8 +100,8 @@ git remote -v
 
 origin    git@github.com:octocat/my-full-stack.git (fetch)
 origin    git@github.com:octocat/my-full-stack.git (push)
-upstream    git@github.com:fastapi/meow-full-stack-frame.git (fetch)
-upstream    git@github.com:fastapi/meow-full-stack-frame.git (push)
+upstream    git@github.com:ohlcv/meow-full-stack-frame.git (fetch)
+upstream    git@github.com:ohlcv/meow-full-stack-frame.git (push)
 ```
 
 - 拉取最新更改但不合并：
@@ -175,16 +175,16 @@ pipx install copier
 转到将成为你项目父目录的目录，并使用你的项目名称运行命令：
 
 ```bash
-copier copy https://github.com/fastapi/meow-full-stack-frame my-awesome-project --trust
+copier copy https://github.com/ohlcv/meow-full-stack-frame my-awesome-project --trust
 ```
 
 如果你有 `pipx` 并且没有安装 `copier`，你可以直接运行：
 
 ```bash
-pipx run copier copy https://github.com/fastapi/meow-full-stack-frame my-awesome-project --trust
+pipx run copier copy https://github.com/ohlcv/meow-full-stack-frame my-awesome-project --trust
 ```
 
-**注意** `--trust` 选项是必需的，以便能够执行更新 `.env` 文件的[后创建脚本](https://github.com/fastapi/meow-full-stack-frame/blob/master/.copier/update_dotenv.py)。
+**注意** `--trust` 选项是必需的，以便能够执行更新 `.env` 文件的[后创建脚本](https://github.com/ohlcv/meow-full-stack-frame/blob/master/.copier/update_dotenv.py)。
 
 ### 输入变量
 
@@ -194,8 +194,8 @@ Copier 会询问你一些数据，你可能希望在生成项目之前准备好�
 
 输入变量及其默认值（某些自动生成）如下：
 
-- `project_name`:（默认：`"FastAPI Project"`）项目名称，显示给 API 用户（在 .env 中）。
-- `stack_name`:（默认：`"fastapi-project"`）用于 Docker Compose 标签和项目名称的堆栈名称（无空格，无句点）（在 .env 中）。
+- `project_name`:（默认：`"Meow Full Stack Frame"`）项目名称，显示给 API 用户（在 .env 中）。
+- `stack_name`:（默认：`"meow-full-stack-frame"`）用于 Docker Compose 标签和项目名称的堆栈名称（无空格，无句点）（在 .env 中）。
 - `secret_key`:（默认：`"changethis"`）项目的密钥，用于安全，存储在 .env 中，你可以使用上面的方法生成一个。
 - `first_superuser`:（默认：`"admin@example.com"`）第一个超级用户的电子邮件（在 .env 中）。
 - `first_superuser_password`:（默认：`"changethis"`）第一个超级用户的密码（在 .env 中）。
@@ -224,10 +224,15 @@ Copier 会询问你一些数据，你可能希望在生成项目之前准备好�
 
 这包括使用 Docker Compose、自定义本地域名、`.env` 配置等。
 
-## 发布说明
+## 文档
 
-查看文件 [release-notes.md](./release-notes.md)。
+更多详细文档请查看 [docs/](./docs/) 目录：
+
+- [Meow全栈框架介绍](./docs/Meow全栈框架介绍.md) - 完整的技术栈介绍和说明
+- [Meow全栈框架架构详解](./docs/Meow全栈框架架构详解.md) - 详细的目录结构和架构说明
+- [环境与docker配置](./docs/环境与docker配置.md) - 环境配置和 Docker 使用说明
+- [Python vs Go 深度对比](./docs/Python%20vs%20Go%20深度对比.md) - 技术选型对比分析
 
 ## 许可证
 
-Full Stack FastAPI Template 根据 MIT 许可证的条款获得许可。
+Meow全栈框架根据 MIT 许可证的条款获得许可。

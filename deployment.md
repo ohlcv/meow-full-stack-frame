@@ -1,4 +1,4 @@
-# FastAPI Project - 部署
+# Meow全栈框架 - 部署
 
 你可以使用 Docker Compose 将项目部署到远程服务器。
 
@@ -12,7 +12,7 @@
 
 * 准备好远程服务器并可用。
 * 配置域名的 DNS 记录以指向你刚创建的服务器的 IP。
-* 为你的域名配置通配符子域，以便你可以为不同服务使用多个子域，例如 `*.fastapi-project.example.com`。这对于访问不同组件很有用，如 `dashboard.fastapi-project.example.com`、`api.fastapi-project.example.com`、`traefik.fastapi-project.example.com`、`adminer.fastapi-project.example.com` 等。也适用于 `staging`，如 `dashboard.staging.fastapi-project.example.com`、`adminer.staging.fastapi-project.example.com` 等。
+* 为你的域名配置通配符子域，以便你可以为不同服务使用多个子域，例如 `*.meow-full-stack-frame.example.com`。这对于访问不同组件很有用，如 `dashboard.meow-full-stack-frame.example.com`、`api.meow-full-stack-frame.example.com`、`traefik.meow-full-stack-frame.example.com`、`adminer.meow-full-stack-frame.example.com` 等。也适用于 `staging`，如 `dashboard.staging.meow-full-stack-frame.example.com`、`adminer.staging.meow-full-stack-frame.example.com` 等。
 * 在远程服务器上安装并配置 [Docker](https://docs.docker.com/engine/install/)（Docker Engine，不是 Docker Desktop）。
 
 ## 公共 Traefik
@@ -78,7 +78,7 @@ echo $HASHED_PASSWORD
 * 创建带有服务器域名环境变量，例如：
 
 ```bash
-export DOMAIN=fastapi-project.example.com
+export DOMAIN=meow-full-stack-frame.example.com
 ```
 
 * 创建带有 Let's Encrypt 电子邮件的环境变量，例如：
@@ -122,13 +122,13 @@ export ENVIRONMENT=production
 设置 `DOMAIN`，默认为 `localhost`（用于开发），但在部署时，你将使用你自己的域名，例如：
 
 ```bash
-export DOMAIN=fastapi-project.example.com
+export DOMAIN=meow-full-stack-frame.example.com
 ```
 
 你可以设置几个变量，例如：
 
 * `PROJECT_NAME`: 项目名称，在 API 文档和电子邮件中使用。
-* `STACK_NAME`: 用于 Docker Compose 标签和项目名称的堆栈名称，这对于 `staging`、`production` 等应该不同。你可以使用相同的域名，将点替换为破折号，例如 `fastapi-project-example-com` 和 `staging-fastapi-project-example-com`。
+* `STACK_NAME`: 用于 Docker Compose 标签和项目名称的堆栈名称，这对于 `staging`、`production` 等应该不同。你可以使用相同的域名，将点替换为破折号，例如 `meow-full-stack-frame-example-com` 和 `staging-meow-full-stack-frame-example-com`。
 * `BACKEND_CORS_ORIGINS`: 允许的 CORS 源列表，用逗号分隔。
 * `SECRET_KEY`: FastAPI 项目的密钥，用于签署令牌。
 * `FIRST_SUPERUSER`: 第一个超级用户的电子邮件，此超级用户将是可以创建新用户的用户。
@@ -282,28 +282,28 @@ cd /home/github/actions-runner
 
 ## URL
 
-将 `fastapi-project.example.com` 替换为你的域名。
+将 `meow-full-stack-frame.example.com` 替换为你的域名。
 
 ### 主 Traefik 仪表板
 
-Traefik UI：`https://traefik.fastapi-project.example.com`
+Traefik UI：`https://traefik.meow-full-stack-frame.example.com`
 
 ### 生产环境
 
-前端：`https://dashboard.fastapi-project.example.com`
+前端：`https://dashboard.meow-full-stack-frame.example.com`
 
-后端 API 文档：`https://api.fastapi-project.example.com/docs`
+后端 API 文档：`https://api.meow-full-stack-frame.example.com/docs`
 
-后端 API 基础 URL：`https://api.fastapi-project.example.com`
+后端 API 基础 URL：`https://api.meow-full-stack-frame.example.com`
 
-Adminer：`https://adminer.fastapi-project.example.com`
+Adminer：`https://adminer.meow-full-stack-frame.example.com`
 
 ### 暂存环境
 
-前端：`https://dashboard.staging.fastapi-project.example.com`
+前端：`https://dashboard.staging.meow-full-stack-frame.example.com`
 
-后端 API 文档：`https://api.staging.fastapi-project.example.com/docs`
+后端 API 文档：`https://api.staging.meow-full-stack-frame.example.com/docs`
 
-后端 API 基础 URL：`https://api.staging.fastapi-project.example.com`
+后端 API 基础 URL：`https://api.staging.meow-full-stack-frame.example.com`
 
-Adminer：`https://adminer.staging.fastapi-project.example.com`
+Adminer：`https://adminer.staging.meow-full-stack-frame.example.com`
