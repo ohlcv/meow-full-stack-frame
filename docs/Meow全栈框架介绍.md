@@ -18,34 +18,34 @@ Meow全栈框架是一个现代化的全栈 Web 应用开发模板，采用前�
 
 ### 技术栈总览
 
-| 分类 | 技术栈 | 说明 |
-|------|--------|------|
-| **后端框架** | FastAPI | Web 框架，高性能异步 API 开发 |
-| **数据库 ORM** | SQLModel | 数据库操作，结合 Pydantic 和 SQLAlchemy |
-| **数据验证** | Pydantic | 请求/响应数据验证和序列化 |
-| **数据库迁移** | Alembic | 数据库结构版本管理 |
-| **用户认证** | fastapi-users | 完整的用户认证系统 |
-| **权限管理** | fastapi-permissions | 细粒度权限控制 |
-| **缓存/队列** | Redis | 缓存和任务队列存储 |
-| **异步任务** | ARQ | 异步任务队列处理 |
-| **速率限制** | slowapi | API 访问频率限制 |
-| **错误监控** | Sentry | 错误追踪和监控 |
-| **管理后台** | sqladmin | 数据库管理界面 |
-| **数据库** | PostgreSQL | 关系型数据库 |
-| **前端框架** | React | UI 框架 |
-| **类型系统** | TypeScript | JavaScript 类型安全 |
-| **构建工具** | Vite | 快速的前端构建工具 |
-| **路由管理** | TanStack Router | 类型安全的路由管理 |
-| **数据获取** | TanStack Query | 数据获取和缓存 |
-| **样式框架** | Tailwind CSS | 实用优先的 CSS 框架 |
-| **UI 组件** | shadcn/ui | 基于 Radix UI 的组件库 |
-| **表单管理** | React Hook Form | 高性能表单处理 |
-| **表单验证** | Zod | TypeScript 优先的验证库 |
-| **国际化** | i18next + react-i18next | 多语言支持 |
-| **容器化** | Docker | 应用容器化部署 |
-| **代码检查** | Ruff | Python 代码质量检查 |
-| **类型检查** | MyPy | Python 类型检查 |
-| **测试框架** | Pytest | Python 测试框架 |
+| 分类 | 技术栈 | 说明 | 与Django对比 |
+|------|--------|------|-------------|
+| **后端框架** | FastAPI | Web 框架，高性能异步 API 开发 | 更轻量、更快速，专注API开发；Django大而全，同步模型性能较差 |
+| **数据库 ORM** | SQLModel | 数据库操作，结合 Pydantic 和 SQLAlchemy | 支持异步，类型提示更完整；Django ORM是同步的 |
+| **数据验证** | Pydantic | 请求/响应数据验证和序列化 | 基于类型提示，更现代直观；Django使用Forms/Serializers |
+| **数据库迁移** | Alembic | 数据库结构版本管理 | 功能相似，更灵活；Django Migrations同样成熟 |
+| **用户认证** | fastapi-users | 完整的用户认证系统 | 更轻量，专注认证，支持异步；Django Auth功能更全面 |
+| **权限管理** | fastapi-permissions | 细粒度权限控制 | 更灵活，适合复杂场景；Django Permissions功能更全面 |
+| **缓存/队列** | Redis | 缓存和任务队列存储 | 直接使用Redis，性能更好；Django Cache支持多种后端 |
+| **异步任务** | ARQ | 异步任务队列处理 | 更轻量简单，与FastAPI集成更好；Django常用Celery，配置复杂 |
+| **速率限制** | slowapi | API 访问频率限制 | 专为FastAPI设计，集成简单；Django需要第三方库 |
+| **错误监控** | Sentry | 错误追踪和监控 | 提供完善的错误监控；Django需要手动配置日志 |
+| **管理后台** | sqladmin | 数据库管理界面 | 更轻量，适合简单需求；Django Admin功能更全面，定制性更强 |
+| **数据库** | PostgreSQL | 关系型数据库 | 两者都支持PostgreSQL |
+| **前端框架** | React | UI 框架 | 现代SPA框架，前后端分离；Django使用模板系统，前后端耦合 |
+| **类型系统** | TypeScript | JavaScript 类型安全 | 提供完整类型安全；Django模板无类型检查 |
+| **构建工具** | Vite | 快速的前端构建工具 | 极速构建，开发体验好；Django使用静态文件处理 |
+| **路由管理** | TanStack Router | 类型安全的路由管理 | 类型安全的路由；Django在服务端路由 |
+| **数据获取** | TanStack Query | 数据获取和缓存 | 客户端数据管理；Django在服务端处理数据 |
+| **样式框架** | Tailwind CSS | 实用优先的 CSS 框架 | 现代CSS框架；Django通常使用传统CSS |
+| **UI 组件** | shadcn/ui | 基于 Radix UI 的组件库 | 现代组件库；Django模板需要手动编写UI |
+| **表单管理** | React Hook Form | 高性能表单处理 | 客户端表单处理；Django Forms在服务端处理 |
+| **表单验证** | Zod | TypeScript 优先的验证库 | 类型安全的验证；Django Forms验证在服务端 |
+| **国际化** | i18next + react-i18next | 多语言支持 | 客户端国际化；Django在服务端处理i18n |
+| **容器化** | Docker | 应用容器化部署 | 两者都支持Docker |
+| **代码检查** | Ruff | Python 代码质量检查 | 速度更快，功能更全面；Django常用Flake8/Black |
+| **类型检查** | MyPy | Python 类型检查 | 提供类型检查；Django通常不强制类型检查 |
+| **测试框架** | Pytest | Python 测试框架 | 两者都支持，Pytest更现代；Django也有自己的测试框架 |
 
 ### 为什么选择这个技术栈？
 
