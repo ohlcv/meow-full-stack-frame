@@ -46,10 +46,10 @@ node --version
 
 ### 1. 创建 .env 文件
 
-在项目根目录 `biz-platform/` 下创建 `.env` 文件：
+在项目根目录 `meow-full-stack-frame/` 下创建 `.env` 文件：
 
 ```bash
-cd biz-platform
+cd meow-full-stack-frame
 cp .env.example .env
 ```
 
@@ -75,8 +75,8 @@ POSTGRES_PASSWORD=your_db_password_here
 #### 项目配置
 
 ```env
-PROJECT_NAME=biz-platform
-STACK_NAME=biz-platform
+PROJECT_NAME=meow-full-stack-frame
+STACK_NAME=meow-full-stack-frame
 ENVIRONMENT=local
 ```
 
@@ -123,7 +123,7 @@ WECHAT_SECRET=your_secret
 #### 项目路径配置（必需）
 
 ```env
-PROJECT_DIR=C:\Users\GALAX\Projects\biz-platform  # 项目根目录路径
+PROJECT_DIR=C:\Users\GALAX\Projects\meow-full-stack-frame  # 项目根目录路径
 ```
 
 #### 文件上传配置
@@ -505,9 +505,9 @@ docker compose -f docker-compose.yml -f docker-compose.traefik.yml up -d
 
 | 镜像名称 | 标签 | 说明 | 构建来源 |
 |---------|------|------|---------|
-| `biz-platform-backend` | `latest` | FastAPI 后端镜像 | `backend/Dockerfile` |
-| `biz-platform-frontend` | `latest` | React 前端镜像 | `frontend/Dockerfile` |
-| `biz-platform-playwright` | `latest` | Playwright 测试镜像 | `frontend/Dockerfile.playwright` |
+| `meow-full-stack-frame-backend` | `latest` | FastAPI 后端镜像 | `backend/Dockerfile` |
+| `meow-full-stack-frame-frontend` | `latest` | React 前端镜像 | `frontend/Dockerfile` |
+| `meow-full-stack-frame-playwright` | `latest` | Playwright 测试镜像 | `frontend/Dockerfile.playwright` |
 
 ### 镜像命名规则
 
@@ -515,19 +515,19 @@ docker compose -f docker-compose.yml -f docker-compose.traefik.yml up -d
 
 ```env
 # Docker 镜像配置
-DOCKER_IMAGE_BACKEND=biz-platform-backend
-DOCKER_IMAGE_FRONTEND=biz-platform-frontend
+DOCKER_IMAGE_BACKEND=meow-full-stack-frame-backend
+DOCKER_IMAGE_FRONTEND=meow-full-stack-frame-frontend
 ```
 
 **实际镜像名称**：
-- 后端：`${DOCKER_IMAGE_BACKEND}:${TAG-latest}` → `biz-platform-backend:latest`
-- 前端：`${DOCKER_IMAGE_FRONTEND}:${TAG-latest}` → `biz-platform-frontend:latest`
-- Playwright：`${项目目录名}-playwright:latest` → `biz-platform-playwright:latest`
+- 后端：`${DOCKER_IMAGE_BACKEND}:${TAG-latest}` → `meow-full-stack-frame-backend:latest`
+- 前端：`${DOCKER_IMAGE_FRONTEND}:${TAG-latest}` → `meow-full-stack-frame-frontend:latest`
+- Playwright：`${项目目录名}-playwright:latest` → `meow-full-stack-frame-playwright:latest`
 
 **统一命名规则**：
-所有自定义镜像都使用 `biz-platform-` 前缀，保持命名一致性。
+所有自定义镜像都使用 `meow-full-stack-frame-` 前缀，保持命名一致性。
 
-### 为什么 Playwright 有 `biz-platform` 前缀？
+### 为什么 Playwright 有 `meow-full-stack-frame` 前缀？
 
 **原因**：Docker Compose 的镜像命名规则不同
 
@@ -545,7 +545,7 @@ frontend:
   # ...
 ```
 
-镜像名称由环境变量 `DOCKER_IMAGE_BACKEND` 和 `DOCKER_IMAGE_FRONTEND` 控制，默认值为 `biz-platform-backend` 和 `biz-platform-frontend`，与 Playwright 保持一致的命名风格。
+镜像名称由环境变量 `DOCKER_IMAGE_BACKEND` 和 `DOCKER_IMAGE_FRONTEND` 控制，默认值为 `meow-full-stack-frame-backend` 和 `meow-full-stack-frame-frontend`，与 Playwright 保持一致的命名风格。
 
 #### Playwright 的命名
 
@@ -562,8 +562,8 @@ playwright:
 **Docker Compose 规则**：
 - 当服务**没有指定 `image`** 时，Docker Compose 会自动生成镜像名
 - 命名格式：`${项目目录名}-${服务名}:latest`
-- 项目目录名是 `biz-platform`，服务名是 `playwright`
-- 所以镜像名是：`biz-platform-playwright:latest`
+- 项目目录名是 `meow-full-stack-frame`，服务名是 `playwright`
+- 所以镜像名是：`meow-full-stack-frame-playwright:latest`
 
 **如何自定义 Playwright 镜像名**：
 
@@ -571,13 +571,13 @@ playwright:
 
 ```yaml
 playwright:
-  image: 'biz-platform-playwright:latest'  # 添加这行，保持命名一致性
+  image: 'meow-full-stack-frame-playwright:latest'  # 添加这行，保持命名一致性
   build:
     context: ./frontend
     dockerfile: Dockerfile.playwright
 ```
 
-**注意**：建议保持 `biz-platform-` 前缀，以保持所有镜像命名的一致性。
+**注意**：建议保持 `meow-full-stack-frame-` 前缀，以保持所有镜像命名的一致性。
 
 ### 什么是 Playwright？
 
@@ -658,12 +658,12 @@ npx playwright show-report
 docker images
 
 # 查看项目相关镜像
-docker images | grep -E "biz-platform"
+docker images | grep -E "meow-full-stack-frame"
 
 # 查看特定镜像
-docker images biz-platform-backend
-docker images biz-platform-frontend
-docker images biz-platform-playwright
+docker images meow-full-stack-frame-backend
+docker images meow-full-stack-frame-frontend
+docker images meow-full-stack-frame-playwright
 ```
 
 ### 镜像构建
@@ -695,31 +695,31 @@ docker images biz-platform-playwright
 
 1. **修改 `.env` 文件**：
    ```env
-   DOCKER_IMAGE_BACKEND=your-registry/biz-platform-backend
-   DOCKER_IMAGE_FRONTEND=your-registry/biz-platform-frontend
+   DOCKER_IMAGE_BACKEND=your-registry/meow-full-stack-frame-backend
+   DOCKER_IMAGE_FRONTEND=your-registry/meow-full-stack-frame-frontend
    TAG=v1.0.0
    ```
 
 2. **构建并标记**：
    ```bash
    docker compose build
-   docker tag biz-platform-backend:latest your-registry/biz-platform-backend:v1.0.0
-   docker tag biz-platform-frontend:latest your-registry/biz-platform-frontend:v1.0.0
+   docker tag meow-full-stack-frame-backend:latest your-registry/meow-full-stack-frame-backend:v1.0.0
+   docker tag meow-full-stack-frame-frontend:latest your-registry/meow-full-stack-frame-frontend:v1.0.0
    ```
 
 3. **推送到 Registry**：
    ```bash
-   docker push your-registry/biz-platform-backend:v1.0.0
-   docker push your-registry/biz-platform-frontend:v1.0.0
+   docker push your-registry/meow-full-stack-frame-backend:v1.0.0
+   docker push your-registry/meow-full-stack-frame-frontend:v1.0.0
    ```
 
 ### 镜像大小参考
 
 根据实际构建，镜像大小约为：
 
-- `biz-platform-backend:latest`：约 2GB（包含 Python 环境和所有依赖）
-- `biz-platform-frontend:latest`：约 226MB（基于 Nginx，包含编译后的前端）
-- `biz-platform-playwright:latest`：约 4.5GB（包含浏览器和测试工具）
+- `meow-full-stack-frame-backend:latest`：约 2GB（包含 Python 环境和所有依赖）
+- `meow-full-stack-frame-frontend:latest`：约 226MB（基于 Nginx，包含编译后的前端）
+- `meow-full-stack-frame-playwright:latest`：约 4.5GB（包含浏览器和测试工具）
 
 ---
 
@@ -728,7 +728,7 @@ docker images biz-platform-playwright
 ### 方式一：使用 Docker Compose Watch（推荐）
 
 ```bash
-cd biz-platform
+cd meow-full-stack-frame
 docker compose watch
 ```
 
@@ -740,7 +740,7 @@ docker compose watch
 ### 方式二：使用 Docker Compose Up
 
 ```bash
-cd biz-platform
+cd meow-full-stack-frame
 docker compose up -d
 ```
 
@@ -927,12 +927,12 @@ docker compose up -d
 docker compose build
 
 # 标记镜像
-docker tag biz-platform-backend:latest your-registry/biz-platform-backend:latest
-docker tag biz-platform-frontend:latest your-registry/biz-platform-frontend:latest
+docker tag meow-full-stack-frame-backend:latest your-registry/meow-full-stack-frame-backend:latest
+docker tag meow-full-stack-frame-frontend:latest your-registry/meow-full-stack-frame-frontend:latest
 
 # 推送镜像
-docker push your-registry/biz-platform-backend:latest
-docker push your-registry/biz-platform-frontend:latest
+docker push your-registry/meow-full-stack-frame-backend:latest
+docker push your-registry/meow-full-stack-frame-frontend:latest
 ```
 
 ---
@@ -1077,7 +1077,7 @@ docker system df -v
 docker volume prune
 
 # 清理特定卷（⚠️ 会删除数据）
-docker volume rm biz-platform_backend-venv
+docker volume rm meow-full-stack-frame_backend-venv
 ```
 
 ---
@@ -1153,8 +1153,8 @@ docker system prune -a
 
 | 卷名称 | 用途 | 挂载位置 | 说明 |
 |--------|------|----------|------|
-| `biz-platform_app-db-data` | 数据库数据 | `/var/lib/postgresql/data` | PostgreSQL 数据持久化 |
-| `biz-platform_backend-venv` | 后端虚拟环境 | `/app/.venv` | Python 虚拟环境隔离（开发环境） |
+| `meow-full-stack-frame_app-db-data` | 数据库数据 | `/var/lib/postgresql/data` | PostgreSQL 数据持久化 |
+| `meow-full-stack-frame_backend-venv` | 后端虚拟环境 | `/app/.venv` | Python 虚拟环境隔离（开发环境） |
 
 **查看卷**：
 ```bash
@@ -1162,18 +1162,18 @@ docker system prune -a
 docker volume ls
 
 # 查看项目相关卷
-docker volume ls | grep biz-platform
+docker volume ls | grep meow-full-stack-frame
 
 # 查看卷详细信息
-docker volume inspect biz-platform_app-db-data
-docker volume inspect biz-platform_backend-venv
+docker volume inspect meow-full-stack-frame_app-db-data
+docker volume inspect meow-full-stack-frame_backend-venv
 ```
 
 **删除卷**（⚠️ 谨慎操作）：
 ```bash
 # 删除特定卷（会删除数据）
-docker volume rm biz-platform_app-db-data
-docker volume rm biz-platform_backend-venv
+docker volume rm meow-full-stack-frame_app-db-data
+docker volume rm meow-full-stack-frame_backend-venv
 
 # 停止服务并删除所有卷
 docker compose down -v
@@ -1182,7 +1182,7 @@ docker compose down -v
 **卷命名规则**：
 - Docker Compose 会自动为卷添加项目前缀
 - 格式：`${项目目录名}_${卷名}`
-- 例如：`biz-platform_app-db-data`、`biz-platform_backend-venv`
+- 例如：`meow-full-stack-frame_app-db-data`、`meow-full-stack-frame_backend-venv`
 
 **为什么使用命名卷而不是匿名卷？**
 - ✅ **易于识别**：命名卷名称清晰，便于管理
@@ -1195,15 +1195,15 @@ docker compose down -v
 ## 环境变量参考
 
 详细的环境变量说明请参考：
-- [环境变量配置说明](../biz-platform/docs/环境变量配置说明.md)
-- [.env.example](../biz-platform/.env.example)
+- [环境变量配置说明](../meow-full-stack-frame/docs/环境变量配置说明.md)
+- [.env.example](../meow-full-stack-frame/.env.example)
 
 ---
 
 ## 相关文档
 
-- [开发文档](../biz-platform/development.md)
-- [部署文档](../biz-platform/deployment.md)
+- [开发文档](../meow-full-stack-frame/development.md)
+- [部署文档](../meow-full-stack-frame/deployment.md)
 - [架构设计](./架构设计.md)
 - [业务需求](./业务需求.md)
 
@@ -1220,7 +1220,7 @@ docker compose down -v
 #### 命名卷的优势
 
 1. **易于识别**：
-   - 命名卷：`biz-platform_app-db-data`、`biz-platform_backend-venv`
+   - 命名卷：`meow-full-stack-frame_app-db-data`、`meow-full-stack-frame_backend-venv`
    - 匿名卷：`5fa54c6b5d3fb6f0a5df0f3910316bc513e588109cf467cd4e58711963f0fc5b`
 
 2. **便于管理**：
@@ -1284,7 +1284,7 @@ services:
 4. **验证**：
    ```bash
    # 应该看到命名卷，而不是匿名卷
-   docker volume ls | grep biz-platform
+   docker volume ls | grep meow-full-stack-frame
    ```
 
 ---
